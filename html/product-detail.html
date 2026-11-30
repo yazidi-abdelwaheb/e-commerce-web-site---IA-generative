@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Wireless Headphones — NOVA SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/product-detail.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="index.html" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalog.html" class="nav-link nav-link-active">Shop</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about-benefits" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="header-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <button id="mobile-search-toggle" type="button" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <button id="cart-open-btn" type="button" aria-label="Open shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge">
+              <span>2</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-search-bar" class="mobile-search-bar hidden">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" placeholder="Search electronics, fashion, home..." class="search-input">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Product Detail Content -->
+    <main id="top" class="main-content">
+
+      <!-- Breadcrumb Bar -->
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb-container">
+          <nav aria-label="Breadcrumb" class="breadcrumb">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <a href="catalog.html" class="breadcrumb-link">Shop</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <a href="catalog.html" class="breadcrumb-link">Electronics</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <span class="breadcrumb-current" aria-current="page">Studio Wireless Headphones</span>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Product Detail Two-Column Section -->
+      <section class="product-detail-section">
+        <div class="product-detail-container">
+          <div class="product-detail-grid">
+
+            <!-- LEFT: Image Gallery -->
+            <div class="product-gallery">
+              <div id="main-image-container" class="main-image-container">
+                <img id="main-product-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Studio Wireless Headphones" class="main-product-image">
+                <span class="gallery-badge">-20%</span>
+              </div>
+
+              <div class="thumbnail-list">
+                <button type="button" class="thumbnail-item active" data-thumb-src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" aria-label="View image 1">
+                  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Studio Wireless Headphones thumbnail 1">
+                </button>
+                <button type="button" class="thumbnail-item" data-thumb-src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80" aria-label="View image 2">
+                  <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=200&q=80" alt="Studio Wireless Headphones thumbnail 2">
+                </button>
+                <button type="button" class="thumbnail-item" data-thumb-src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&q=80" aria-label="View image 3">
+                  <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200&q=80" alt="Studio Wireless Headphones thumbnail 3">
+                </button>
+                <button type="button" class="thumbnail-item" data-thumb-src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80" aria-label="View image 4">
+                  <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=200&q=80" alt="Studio Wireless Headphones thumbnail 4">
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: Product Info -->
+            <div class="product-info-panel">
+              <span class="product-detail-category">Electronics</span>
+              <h1 class="product-detail-title">Studio Wireless Headphones</h1>
+
+              <div class="product-detail-rating">
+                <div class="rating-stars">
+                  <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                </div>
+                <span class="rating-value">4.8</span>
+                <span class="rating-count">(124 reviews)</span>
+              </div>
+
+              <div class="product-detail-price">
+                <span class="price-current">249 TND</span>
+                <span class="price-old">310 TND</span>
+                <span class="price-discount">Save 61 TND</span>
+              </div>
+
+              <p class="product-detail-description">
+                Immerse yourself in rich, detailed sound with the Studio Wireless Headphones. Featuring active noise cancellation, a 40-hour battery life, and a featherlight memory-foam headband for all-day comfort. Engineered for music lovers, commuters, and remote workers alike.
+              </p>
+
+              <div class="product-features">
+                <div class="feature-item">
+                  <span class="material-symbols-outlined feature-icon" aria-hidden="true">noise_control_off</span>
+                  <div>
+                    <p class="feature-title">Active Noise Cancellation</p>
+                    <p class="feature-text">Block out distractions instantly.</p>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <span class="material-symbols-outlined feature-icon" aria-hidden="true">battery_full</span>
+                  <div>
+                    <p class="feature-title">40-Hour Battery Life</p>
+                    <p class="feature-text">All-day power with fast charge.</p>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <span class="material-symbols-outlined feature-icon" aria-hidden="true">bluetooth</span>
+                  <div>
+                    <p class="feature-title">Bluetooth 5.3</p>
+                    <p class="feature-text">Seamless multi-device pairing.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="product-quantity">
+                <label class="quantity-label">Quantity</label>
+                <div class="quantity-control">
+                  <button type="button" id="qty-decrease" aria-label="Decrease quantity" class="qty-btn">−</button>
+                  <input id="qty-input" type="number" value="1" min="1" max="99" class="qty-input" aria-label="Quantity">
+                  <button type="button" id="qty-increase" aria-label="Increase quantity" class="qty-btn">+</button>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <button type="button" id="add-to-cart-detail" class="btn btn-primary btn-add-cart-detail">
+                  <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  <span>Add to Cart</span>
+                </button>
+                <button type="button" id="wishlist-detail" class="btn btn-secondary btn-wishlist-detail" aria-label="Add to wishlist">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+
+              <div class="product-trust-badges">
+                <div class="trust-badge">
+                  <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                  <span>Free delivery over 150 TND</span>
+                </div>
+                <div class="trust-badge">
+                  <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+                  <span>30-day returns</span>
+                </div>
+                <div class="trust-badge">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  <span>2-year warranty</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Tabs Section -->
+      <section class="product-tabs-section">
+        <div class="product-tabs-container">
+          <div class="tabs-header">
+            <button class="tab-btn tab-btn-active" data-tab="description">Description</button>
+            <button class="tab-btn" data-tab="specifications">Specifications</button>
+            <button class="tab-btn" data-tab="reviews">Reviews (124)</button>
+          </div>
+
+          <div class="tabs-content">
+            <div id="tab-description" class="tab-panel">
+              <p>
+                The Studio Wireless Headphones deliver studio-grade audio in a sleek, travel-ready design. Custom 40mm dynamic drivers produce deep bass and crystal-clear highs, while advanced active noise cancellation adapts to your environment in real time.
+              </p>
+              <p>
+                With a 40-hour battery life, USB-C fast charging, and a foldable design, they're built for life on the move. The memory-foam ear cushions and adjustable headband ensure hours of comfortable listening.
+              </p>
+              <ul class="tab-list">
+                <li>40mm custom dynamic drivers</li>
+                <li>Hybrid active noise cancellation</li>
+                <li>Bluetooth 5.3 with multipoint connection</li>
+                <li>40-hour battery life, 10-min fast charge = 5 hours playback</li>
+                <li>Built-in microphone with noise reduction</li>
+                <li>Foldable design with carry case included</li>
+              </ul>
+            </div>
+
+            <div id="tab-specifications" class="tab-panel hidden">
+              <table class="spec-table">
+                <tbody>
+                  <tr><th>Driver Size</th><td>40mm</td></tr>
+                  <tr><th>Frequency Response</th><td>20Hz – 20kHz</td></tr>
+                  <tr><th>Bluetooth Version</th><td>5.3</td></tr>
+                  <tr><th>Battery Life</th><td>Up to 40 hours</td></tr>
+                  <tr><th>Charging</th><td>USB-C (fast charge)</td></tr>
+                  <tr><th>Weight</th><td>255g</td></tr>
+                  <tr><th>Noise Cancellation</th><td>Hybrid ANC</td></tr>
+                  <tr><th>Color</th><td>Matte Black</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="tab-reviews" class="tab-panel hidden">
+              <div class="review-item">
+                <div class="review-header">
+                  <div class="review-avatar">A</div>
+                  <div>
+                    <p class="review-name">Amine B.</p>
+                    <p class="review-date">2 weeks ago</p>
+                  </div>
+                  <div class="rating-stars small">
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  </div>
+                </div>
+                <p class="review-text">Excellent sound quality and the noise cancellation is superb. Battery easily lasts a full week of commuting.</p>
+              </div>
+
+              <div class="review-item">
+                <div class="review-header">
+                  <div class="review-avatar">S</div>
+                  <div>
+                    <p class="review-name">Sonia M.</p>
+                    <p class="review-date">1 month ago</p>
+                  </div>
+                  <div class="rating-stars small">
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-empty" aria-hidden="true">star</span>
+                  </div>
+                </div>
+                <p class="review-text">Very comfortable and well built. Docked one star because the case could be sturdier.</p>
+              </div>
+
+              <div class="review-item">
+                <div class="review-header">
+                  <div class="review-avatar">Y</div>
+                  <div>
+                    <p class="review-name">Youssef K.</p>
+                    <p class="review-date">2 months ago</p>
+                  </div>
+                  <div class="rating-stars small">
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined star-filled" aria-hidden="true">star</span>
+                  </div>
+                </div>
+                <p class="review-text">Best headphones I've owned. Multipoint connection works flawlessly between laptop and phone.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section class="related-section">
+        <div class="related-container">
+          <div class="related-header">
+            <h2 class="section-title">You May Also Like</h2>
+            <a href="catalog.html" class="view-all-link">
+              <span>View all products</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="related-grid">
+            <a href="catalog.html" class="related-card">
+              <div class="related-image-wrap">
+                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" alt="Aero True Wireless Earbuds" class="related-image">
+              </div>
+              <div class="related-body">
+                <p class="related-category">Electronics</p>
+                <h3 class="related-name">Aero True Wireless Earbuds</h3>
+                <p class="related-price">129 TND</p>
+              </div>
+            </a>
+            <a href="catalog.html" class="related-card">
+              <div class="related-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Pulse Active Smartwatch" class="related-image">
+              </div>
+              <div class="related-body">
+                <p class="related-category">Electronics</p>
+                <h3 class="related-name">Pulse Active Smartwatch</h3>
+                <p class="related-price">189 TND</p>
+              </div>
+            </a>
+            <a href="catalog.html" class="related-card">
+              <div class="related-image-wrap">
+                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80" alt="Echo Mini Bluetooth Speaker" class="related-image">
+              </div>
+              <div class="related-body">
+                <p class="related-category">Electronics</p>
+                <h3 class="related-name">Echo Mini Bluetooth Speaker</h3>
+                <p class="related-price">95 TND</p>
+              </div>
+            </a>
+            <a href="catalog.html" class="related-card">
+              <div class="related-image-wrap">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" alt="Metro Commuter Backpack" class="related-image">
+              </div>
+              <div class="related-body">
+                <p class="related-category">Accessories</p>
+                <h3 class="related-name">Metro Commuter Backpack</h3>
+                <p class="related-price">145 TND</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">
+              Modern e-commerce prototype offering curated electronics, fashion, home essentials, and accessories with nationwide delivery in Tunisia.
+            </p>
+            <div class="footer-socials">
+              <a href="#top" aria-label="Facebook" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+              </a>
+              <a href="#top" aria-label="Instagram" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="#top" aria-label="X" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="catalog.html" class="footer-link">Electronics</a></li>
+              <li><a href="catalog.html" class="footer-link">Fashion</a></li>
+              <li><a href="catalog.html" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="catalog.html" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">Contact</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">FAQ</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">About Us</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Terms and Conditions</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 NOVA SHOP. All rights reserved.</p>
+          <p>Prices shown in Tunisian Dinars (TND)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-nav-drawer" class="drawer" aria-hidden="true">
+    <div id="mobile-nav-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-left drawer-panel-nav">
+      <div class="drawer-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close navigation menu" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="mobile-menu-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="catalog.html" class="mobile-nav-link active">Shop</a>
+        <a href="index.html#categories" class="mobile-nav-link">Categories</a>
+        <a href="index.html#about-benefits" class="mobile-nav-link">About</a>
+      </nav>
+      <div class="drawer-footer drawer-footer-static">
+        Free shipping on orders over 150 TND
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="drawer" aria-hidden="true">
+    <div id="cart-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-right">
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <h2 class="drawer-title">Your Cart</h2>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close shopping cart" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="shipping-progress-bar" class="shipping-progress"></div>
+
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal-row">
+          <span class="cart-subtotal-label">Subtotal</span>
+          <span id="cart-subtotal" class="cart-subtotal-value">0.00 TND</span>
+        </div>
+        <button id="checkout-open-btn" type="button" class="btn btn-primary cart-checkout-btn" disabled>
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <script src="../js/product-detail.js"></script>
+</body>
+</html>

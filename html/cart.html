@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart — NOVA SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="index.html" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalog.html" class="nav-link">Shop</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about-benefits" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="header-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <button id="mobile-search-toggle" type="button" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <a href="#top" aria-label="Shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge">
+              <span>3</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div id="mobile-search-bar" class="mobile-search-bar hidden">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" placeholder="Search electronics, fashion, home..." class="search-input">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Cart Content -->
+    <main id="top" class="main-content">
+
+      <!-- Page Header -->
+      <section class="cart-hero">
+        <div class="cart-hero-inner">
+          <div>
+            <nav aria-label="Breadcrumb" class="breadcrumb">
+              <a href="index.html" class="breadcrumb-link">Home</a>
+              <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+              <span class="breadcrumb-current" aria-current="page">Shopping Cart</span>
+            </nav>
+
+            <h1 class="cart-title">Your Shopping Cart</h1>
+            <p id="cart-subtitle" class="cart-subtitle">3 items ready for simulated checkout</p>
+          </div>
+
+          <button id="clear-cart-btn" type="button" class="clear-cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">delete_sweep</span>
+            <span>Clear Cart</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cart Content -->
+      <section class="cart-section">
+        <div class="cart-container">
+
+          <!-- Populated Cart Layout -->
+          <div id="populated-cart-view" class="cart-layout">
+
+            <!-- LEFT: Item List -->
+            <div class="cart-items-col">
+              <div id="cart-shipping-banner" class="cart-shipping-banner">
+                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                <p id="cart-shipping-banner-text"></p>
+              </div>
+
+              <div id="cart-items-list" class="cart-items-list"></div>
+            </div>
+
+            <!-- RIGHT: Order Summary -->
+            <aside aria-label="Order Summary" class="order-summary">
+              <h2 class="order-summary-title">Order Summary</h2>
+
+              <form id="promo-form" class="promo-form">
+                <label for="promo-input" class="form-label">Promo Code</label>
+                <div class="promo-row">
+                  <input id="promo-input" type="text" placeholder="Enter NOVA10" class="form-input">
+                  <button type="submit" class="promo-apply-btn">Apply</button>
+                </div>
+                <p id="promo-feedback" class="promo-feedback">
+                  Use code <span class="mono">NOVA10</span> for 10% off.
+                </p>
+              </form>
+
+              <dl class="summary-breakdown">
+                <div class="summary-row">
+                  <dt>Subtotal</dt>
+                  <dd id="summary-subtotal">0.00 TND</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Shipping cost</dt>
+                  <dd id="summary-shipping">0.00 TND</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Discount</dt>
+                  <dd id="summary-discount" class="summary-discount">0.00 TND</dd>
+                </div>
+              </dl>
+
+              <div class="summary-total-row">
+                <span class="summary-total-label">Total</span>
+                <span id="summary-total" class="summary-total-value">0.00 TND</span>
+              </div>
+
+              <div class="summary-actions">
+                <button id="proceed-checkout-btn" type="button" class="btn btn-primary summary-checkout-btn">
+                  <span>Proceed to Checkout</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="catalog.html" class="btn btn-secondary summary-continue-btn">
+                  <span>Continue Shopping</span>
+                </a>
+              </div>
+
+              <div class="summary-note">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                <p>
+                  Free shipping applies automatically on orders over <strong>150 TND</strong>. Orders below 150 TND ship anywhere in Tunisia for 7 TND.
+                </p>
+              </div>
+            </aside>
+
+          </div>
+
+          <!-- Empty Cart -->
+          <div id="empty-cart-view" class="empty-cart-view hidden">
+            <div class="empty-cart-icon">
+              <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+            </div>
+            <h2 class="empty-cart-title">Your cart is empty</h2>
+            <p class="empty-cart-text">
+              Discover our products and add your favorites to test the NOVA SHOP simulated checkout.
+            </p>
+            <div class="empty-cart-actions">
+              <a href="catalog.html" class="btn btn-primary">
+                <span>Continue Shopping</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <button id="restore-demo-cart-btn" type="button" class="btn btn-secondary">
+                <span>Restore Sample Items</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">
+              Modern e-commerce prototype offering curated electronics, fashion, home essentials, and accessories with nationwide delivery in Tunisia.
+            </p>
+            <div class="footer-socials">
+              <a href="#top" aria-label="Facebook" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+              </a>
+              <a href="#top" aria-label="Instagram" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="#top" aria-label="X" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="catalog.html" class="footer-link">Electronics</a></li>
+              <li><a href="catalog.html" class="footer-link">Fashion</a></li>
+              <li><a href="catalog.html" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="catalog.html" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">Contact</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">FAQ</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">About Us</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Terms and Conditions</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 NOVA SHOP. All rights reserved.</p>
+          <p>Prices shown in Tunisian Dinars (TND)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-nav-drawer" class="drawer" aria-hidden="true">
+    <div id="mobile-nav-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-left drawer-panel-nav">
+      <div class="drawer-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close navigation menu" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="mobile-menu-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="catalog.html" class="mobile-nav-link">Shop</a>
+        <a href="index.html#categories" class="mobile-nav-link">Categories</a>
+        <a href="index.html#about-benefits" class="mobile-nav-link">About</a>
+      </nav>
+      <div class="drawer-footer drawer-footer-static">
+        Free shipping on orders over 150 TND
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div id="checkout-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Simulated Checkout</h2>
+        <button id="checkout-close-btn" type="button" aria-label="Close checkout" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">Full Name</span>
+            <input type="text" required value="Youssef Mansouri" class="form-input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Phone Number</span>
+            <input type="tel" required value="+216 24 812 390" class="form-input">
+          </label>
+        </div>
+        <label class="form-field">
+          <span class="form-label">Delivery Address (Tunisia)</span>
+          <input type="text" required value="Avenue Habib Bourguiba, Tunis 1001" class="form-input">
+        </label>
+        <div class="checkout-total-row">
+          <span>Order Total (incl. shipping)</span>
+          <span id="checkout-total" class="checkout-total-value">0.00 TND</span>
+        </div>
+        <button type="submit" class="checkout-submit">Confirm Order</button>
+      </form>
+
+      <div id="checkout-success" class="checkout-success hidden">
+        <div class="checkout-success-icon">
+          <span class="material-symbols-outlined" aria-hidden="true">check</span>
+        </div>
+        <h3 class="checkout-success-title">Order Confirmed!</h3>
+        <p class="checkout-success-text">
+          Thank you for shopping with NOVA SHOP. Your simulated order <span class="mono">#NS-2026-481</span> has been placed.
+        </p>
+        <button id="checkout-done-btn" type="button" class="btn btn-primary">Back to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Updated cart</span>
+  </div>
+
+  <script src="../js/cart.js"></script>
+</body>
+</html>

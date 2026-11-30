@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About NOVA SHOP — NOVA SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <a href="index.html" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalog.html" class="nav-link">Shop</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="about.html" class="nav-link nav-link-active">About</a>
+        </nav>
+
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="header-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <a href="catalog.html" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </a>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <a href="cart.html" aria-label="Shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge">
+              <span>2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+
+      <!-- Brand Intro -->
+      <section class="about-hero">
+        <div class="about-hero-inner">
+          <div class="about-hero-copy">
+            <nav aria-label="Breadcrumb" class="breadcrumb">
+              <a href="index.html" class="breadcrumb-link">Home</a>
+              <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+              <span class="breadcrumb-current" aria-current="page">About Us</span>
+            </nav>
+
+            <h1 class="about-hero-title">About NOVA SHOP</h1>
+            <p class="about-hero-text">
+              NOVA SHOP is a modern Tunisian e-commerce storefront designed to bring thoughtfully curated electronics, everyday apparel, home essentials, and accessories together in one clean, reliable shopping experience.
+            </p>
+
+            <div class="about-hero-actions">
+              <a href="catalog.html" class="btn btn-primary">
+                <span>Explore Catalog</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="contact.html" class="btn btn-secondary">Contact Our Team</a>
+            </div>
+          </div>
+
+          <div class="about-hero-image-col">
+            <div class="about-hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" alt="Curated NOVA SHOP product collection" class="about-hero-image">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission & Values -->
+      <section class="about-mission">
+        <div class="about-mission-inner">
+          <div class="about-mission-head">
+            <h2 class="section-title">Our Mission &amp; Values</h2>
+            <p class="about-mission-text">
+              Our mission is simple: make online shopping across Tunisia straightforward, transparent, and enjoyable—from product discovery to doorstep delivery.
+            </p>
+          </div>
+
+          <div class="values-grid">
+            <article class="value-card">
+              <div class="value-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
+              </div>
+              <h3 class="value-title">Verified Quality</h3>
+              <p class="value-text">
+                Every item in our catalog is selected for durability, practical design, and reliable everyday performance.
+              </p>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+              </div>
+              <h3 class="value-title">Fair TND Pricing</h3>
+              <p class="value-text">
+                Clear Tunisian Dinar pricing with no hidden checkout fees and complimentary shipping on orders over 150 TND.
+              </p>
+            </article>
+
+            <article class="value-card">
+              <div class="value-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+              </div>
+              <h3 class="value-title">Customer Satisfaction</h3>
+              <p class="value-text">
+                Responsive 7-day support and a straightforward 14-day return policy give shoppers complete peace of mind.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Departments Showcase -->
+      <section class="about-departments">
+        <div class="about-departments-inner">
+          <div class="about-departments-head">
+            <div>
+              <h2 class="section-title">Curated Across Four Departments</h2>
+              <p class="section-subtitle">Consistent quality across tech, fashion, home, and accessories.</p>
+            </div>
+          </div>
+
+          <div class="departments-grid">
+            <div class="department-card">
+              <div class="department-image-wrap">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Electronics department" class="department-image">
+              </div>
+              <div class="department-body">
+                <h3 class="department-name">Electronics</h3>
+                <p class="department-text">Headphones, smartwatches, and everyday tech essentials.</p>
+              </div>
+            </div>
+
+            <div class="department-card">
+              <div class="department-image-wrap">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80" alt="Fashion department" class="department-image">
+              </div>
+              <div class="department-body">
+                <h3 class="department-name">Fashion</h3>
+                <p class="department-text">Refined wardrobe staples built for daily wear.</p>
+              </div>
+            </div>
+
+            <div class="department-card">
+              <div class="department-image-wrap">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Home department" class="department-image">
+              </div>
+              <div class="department-body">
+                <h3 class="department-name">Home &amp; Living</h3>
+                <p class="department-text">Warm, considered pieces to elevate your space.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">
+              Modern e-commerce prototype offering curated electronics, fashion, home essentials, and accessories with nationwide delivery in Tunisia.
+            </p>
+            <div class="footer-socials">
+              <a href="#top" aria-label="Facebook" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+              </a>
+              <a href="#top" aria-label="Instagram" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="#top" aria-label="X" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="catalog.html" class="footer-link">Electronics</a></li>
+              <li><a href="catalog.html" class="footer-link">Fashion</a></li>
+              <li><a href="catalog.html" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="catalog.html" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="contact.html" class="footer-link">Contact</a></li>
+              <li><a href="about.html" class="footer-link">FAQ</a></li>
+              <li><a href="about.html" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="about.html" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="about.html" class="footer-link">Terms and Conditions</a></li>
+              <li><a href="about.html" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 NOVA SHOP. All rights reserved.</p>
+          <p>Prices shown in Tunisian Dinars (TND)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobile-nav-drawer" class="drawer" aria-hidden="true">
+    <div id="mobile-nav-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-left drawer-panel-nav">
+      <div class="drawer-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close navigation menu" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="mobile-menu-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="catalog.html" class="mobile-nav-link">Shop</a>
+        <a href="index.html#categories" class="mobile-nav-link">Categories</a>
+        <a href="about.html" class="mobile-nav-link active">About</a>
+      </nav>
+      <div class="drawer-footer drawer-footer-static">
+        Free shipping on orders over 150 TND
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Welcome</span>
+  </div>
+
+  <script src="../js/about.js"></script>
+</body>
+</html>

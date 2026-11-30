@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA SHOP — Modern Online Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./css/home.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Header -->
+    <header class="site-header">
+      <div class="header-inner">
+
+        <!-- Left: Mobile Menu Button + Logo -->
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="#top" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <!-- Center: Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="#top" class="nav-link nav-link-active">Home</a>
+          <a href="#featured-products" class="nav-link">Shop</a>
+          <a href="#categories" class="nav-link">Categories</a>
+          <a href="#about-benefits" class="nav-link">About</a>
+        </nav>
+
+        <!-- Right: Search + Account + Cart -->
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="desktop-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <button id="mobile-search-toggle" type="button" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <button id="cart-open-btn" type="button" aria-label="Open shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge">
+              <span>2</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Expandable Search Bar -->
+      <div id="mobile-search-bar" class="mobile-search-bar hidden">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" placeholder="Search electronics, fashion, home..." class="search-input">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="main-content">
+
+      <!-- 3. Hero Section -->
+      <section class="hero-section">
+        <div class="hero-container">
+          <div class="hero-grid">
+
+            <!-- Hero Copy -->
+            <div class="hero-copy">
+              <span class="hero-badge">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                New Season Collection 2026
+              </span>
+
+              <h1 class="hero-title">Discover products you'll love</h1>
+
+              <p class="hero-description">
+                Thoughtfully curated electronics, modern apparel, and everyday home essentials crafted for lasting quality, effortless style, and fair prices across Tunisia.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#featured-products" class="btn btn-primary">
+                  <span>Shop Now</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="#categories" class="btn btn-secondary">
+                  <span>Explore Categories</span>
+                </a>
+              </div>
+
+              <div class="hero-trust">
+                <div class="trust-item">
+                  <span class="material-symbols-outlined trust-icon" aria-hidden="true">verified</span>
+                  <span class="trust-text">100% Authentic Goods</span>
+                </div>
+                <div class="trust-item">
+                  <span class="material-symbols-outlined trust-icon" aria-hidden="true">bolt</span>
+                  <span class="trust-text">48h Delivery Nationwide</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="hero-image-col">
+              <div class="hero-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80" alt="Curated NOVA SHOP lifestyle collection" class="hero-image">
+                <div class="hero-promo">
+                  <div class="promo-icon">
+                    <span class="material-symbols-outlined" aria-hidden="true">local_offer</span>
+                  </div>
+                  <div>
+                    <p class="promo-title">Mid-Season Deals</p>
+                    <p class="promo-subtitle">Save up to 30% on featured picks</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Shop by Category -->
+      <section id="categories" class="categories-section">
+        <div class="categories-container">
+          <div class="categories-header">
+            <div>
+              <h2 class="section-title">Shop by Category</h2>
+              <p class="section-subtitle">Browse our four signature departments</p>
+            </div>
+            <a href="#featured-products" class="view-all-link">
+              <span>View all products</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="categories-grid">
+
+            <!-- Category 1: Electronics -->
+            <a href="#featured-products" data-category-filter="Electronics" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Electronics category" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Electronics</h3>
+                <p class="category-count">120+ products</p>
+                <span class="category-link">
+                  Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Category 2: Fashion -->
+            <a href="#featured-products" data-category-filter="Fashion" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80" alt="Fashion category" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Fashion</h3>
+                <p class="category-count">85+ products</p>
+                <span class="category-link">
+                  Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Category 3: Home -->
+            <a href="#featured-products" data-category-filter="Home" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Home category" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Home</h3>
+                <p class="category-count">64+ products</p>
+                <span class="category-link">
+                  Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Category 4: Accessories -->
+            <a href="#featured-products" data-category-filter="Accessories" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600&q=80" alt="Accessories category" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Accessories</h3>
+                <p class="category-count">52+ products</p>
+                <span class="category-link">
+                  Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Featured Products -->
+      <section id="featured-products" class="featured-section">
+        <div class="featured-container">
+          <div class="featured-header">
+            <div>
+              <h2 class="section-title">Featured Products</h2>
+              <p class="section-subtitle">Handpicked favorites from our collection</p>
+            </div>
+            <div class="featured-filters">
+              <button class="filter-btn filter-btn-active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="Electronics">Electronics</button>
+              <button class="filter-btn" data-filter="Fashion">Fashion</button>
+              <button class="filter-btn" data-filter="Home">Home</button>
+              <button class="filter-btn" data-filter="Accessories">Accessories</button>
+            </div>
+          </div>
+
+          <div class="products-grid">
+
+            <!-- Product 1 -->
+            <article class="product-card" data-category="Electronics">
+              <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" alt="Wireless Headphones" class="product-image">
+                <span class="product-tag">-20%</span>
+                <button class="product-wishlist" aria-label="Add to wishlist">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Electronics</span>
+                <h3 class="product-name">Aura Wireless Headphones</h3>
+                <div class="product-rating">
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star_half</span>
+                  <span class="rating-count">(128)</span>
+                </div>
+                <div class="product-footer">
+                  <div class="product-price">
+                    <span class="price-current">249 TND</span>
+                    <span class="price-old">310 TND</span>
+                  </div>
+                  <button class="add-to-cart-btn" data-name="Aura Wireless Headphones" data-price="249" aria-label="Add to cart">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card" data-category="Accessories">
+              <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Minimal Wristwatch" class="product-image">
+                <span class="product-tag product-tag-new">NEW</span>
+                <button class="product-wishlist" aria-label="Add to wishlist">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Accessories</span>
+                <h3 class="product-name">Minimal Chrono Watch</h3>
+                <div class="product-rating">
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="rating-count">(64)</span>
+                </div>
+                <div class="product-footer">
+                  <div class="product-price">
+                    <span class="price-current">189 TND</span>
+                  </div>
+                  <button class="add-to-cart-btn" data-name="Minimal Chrono Watch" data-price="189" aria-label="Add to cart">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card" data-category="Fashion">
+              <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Leather Backpack" class="product-image">
+                <span class="product-tag">-15%</span>
+                <button class="product-wishlist" aria-label="Add to wishlist">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Fashion</span>
+                <h3 class="product-name">Urban Leather Backpack</h3>
+                <div class="product-rating">
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star_border</span>
+                  <span class="rating-count">(42)</span>
+                </div>
+                <div class="product-footer">
+                  <div class="product-price">
+                    <span class="price-current">159 TND</span>
+                    <span class="price-old">187 TND</span>
+                  </div>
+                  <button class="add-to-cart-btn" data-name="Urban Leather Backpack" data-price="159" aria-label="Add to cart">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card" data-category="Home">
+              <div class="product-image-wrap">
+                <img src="https://images.unsplash.com/photo-1602028915047-37269d1a73f7?w=600&q=80" alt="Ceramic Mug Set" class="product-image">
+                <button class="product-wishlist" aria-label="Add to wishlist">
+                  <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="product-body">
+                <span class="product-category">Home</span>
+                <h3 class="product-name">Artisan Ceramic Mug Set</h3>
+                <div class="product-rating">
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined rating-star" aria-hidden="true">star</span>
+                  <span class="rating-count">(98)</span>
+                </div>
+                <div class="product-footer">
+                  <div class="product-price">
+                    <span class="price-current">79 TND</span>
+                  </div>
+                  <button class="add-to-cart-btn" data-name="Artisan Ceramic Mug Set" data-price="79" aria-label="Add to cart">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Benefits -->
+      <section id="about-benefits" class="benefits-section">
+        <div class="benefits-container">
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+              </div>
+              <h3 class="benefit-title">Free Delivery</h3>
+              <p class="benefit-text">On all orders over 150 TND across Tunisia.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 class="benefit-title">Secure Payment</h3>
+              <p class="benefit-text">256-bit SSL encrypted checkout, always.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+              </div>
+              <h3 class="benefit-title">Easy Returns</h3>
+              <p class="benefit-text">30-day hassle-free return policy.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-icon">
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+              </div>
+              <h3 class="benefit-title">24/7 Support</h3>
+              <p class="benefit-text">Dedicated team ready to help anytime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </div>
+            <p class="footer-tagline">Curated modern essentials, delivered across Tunisia.</p>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Shop</h4>
+            <a href="#featured-products" class="footer-link">All Products</a>
+            <a href="#categories" class="footer-link">Categories</a>
+            <a href="#" class="footer-link">New Arrivals</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Company</h4>
+            <a href="#" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Contact</a>
+            <a href="#" class="footer-link">Careers</a>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Support</h4>
+            <a href="#" class="footer-link">Shipping</a>
+            <a href="#" class="footer-link">Returns</a>
+            <a href="#" class="footer-link">FAQ</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 NOVA SHOP. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="mobile-menu hidden">
+    <div class="mobile-menu-backdrop"></div>
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close menu" class="mobile-menu-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav class="mobile-menu-nav">
+        <a href="#top" class="mobile-nav-link">Home</a>
+        <a href="#featured-products" class="mobile-nav-link">Shop</a>
+        <a href="#categories" class="mobile-nav-link">Categories</a>
+        <a href="#about-benefits" class="mobile-nav-link">About</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer hidden">
+    <div class="cart-backdrop"></div>
+    <aside class="cart-panel">
+      <div class="cart-header">
+        <h2 class="cart-title">Your Cart</h2>
+        <button id="cart-close-btn" type="button" aria-label="Close cart" class="cart-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span id="cart-total" class="cart-total-value">0 TND</span>
+        </div>
+        <button class="btn btn-primary cart-checkout">Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="./js/home.js"></script>
+</body>
+</html>

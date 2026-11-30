@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — NOVA SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Minimal Checkout Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="logo-link">
+          <span class="logo-mark">N</span>
+          <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        </a>
+
+        <nav aria-label="Checkout Navigation" class="checkout-nav">
+          <a href="cart.html" class="checkout-nav-link">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            <span>Back to Cart</span>
+          </a>
+          <a href="catalog.html" class="checkout-nav-link">Continue Shopping</a>
+        </nav>
+
+        <a href="cart.html" aria-label="View shopping cart" class="cart-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count-badge" role="status" class="cart-badge">
+            <span>3</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Checkout Content -->
+    <main id="top" class="main-content">
+
+      <!-- Page Header & Breadcrumb -->
+      <section class="checkout-hero">
+        <div class="checkout-hero-inner">
+          <nav aria-label="Breadcrumb" class="breadcrumb">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <a href="cart.html" class="breadcrumb-link">Cart</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <span class="breadcrumb-current" aria-current="page">Checkout</span>
+          </nav>
+
+          <div class="checkout-hero-row">
+            <h1 class="checkout-title">Checkout</h1>
+            <span class="checkout-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <span>Simulated Prototype Checkout</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Checkout Workspace -->
+      <section class="checkout-section">
+        <div class="checkout-container">
+          <div id="checkout-workspace" class="checkout-layout">
+
+            <!-- LEFT COLUMN: Checkout Form -->
+            <form id="checkout-main-form" class="checkout-form-col">
+
+              <!-- Section 1: Contact -->
+              <section class="form-section">
+                <div class="form-section-header">
+                  <span class="form-step">1</span>
+                  <h2 class="form-section-title">Contact Information</h2>
+                </div>
+
+                <label class="form-field">
+                  <span class="form-label">Full name</span>
+                  <input type="text" required placeholder="e.g. Amira Ben Ali" class="form-input">
+                </label>
+
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">Email address</span>
+                    <input type="email" required placeholder="amira@example.tn" class="form-input">
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Phone number</span>
+                    <input type="tel" required placeholder="+216 24 000 000" class="form-input">
+                  </label>
+                </div>
+              </section>
+
+              <!-- Section 2: Address -->
+              <section class="form-section">
+                <div class="form-section-header">
+                  <span class="form-step">2</span>
+                  <h2 class="form-section-title">Delivery Address</h2>
+                </div>
+
+                <label class="form-field">
+                  <span class="form-label">Street address</span>
+                  <input type="text" required placeholder="Avenue Habib Bourguiba, Building 14, Apt 3" class="form-input">
+                </label>
+
+                <div class="form-grid">
+                  <label class="form-field">
+                    <span class="form-label">City</span>
+                    <input type="text" required placeholder="Tunis" class="form-input">
+                  </label>
+                  <label class="form-field">
+                    <span class="form-label">Postal code</span>
+                    <input type="text" required inputmode="numeric" placeholder="1001" class="form-input">
+                  </label>
+                </div>
+
+                <label class="form-field">
+                  <span class="form-label">Additional delivery instructions <span class="form-label-muted">(optional)</span></span>
+                  <textarea rows="2" placeholder="Call upon arrival, leave at reception..." class="form-input"></textarea>
+                </label>
+              </section>
+
+              <!-- Section 3: Delivery Method -->
+              <section class="form-section">
+                <div class="form-section-header">
+                  <span class="form-step">3</span>
+                  <h2 class="form-section-title">Delivery Method</h2>
+                </div>
+
+                <div class="form-grid">
+                  <label class="radio-card radio-card-active">
+                    <input type="radio" name="deliveryMethod" value="standard" checked class="radio-input">
+                    <div class="radio-card-body">
+                      <div class="radio-card-row">
+                        <span class="radio-card-title">Standard Delivery</span>
+                        <span class="radio-card-price free">Free</span>
+                      </div>
+                      <p class="radio-card-text">2–3 business days (Free over 150 TND)</p>
+                    </div>
+                  </label>
+
+                  <label class="radio-card">
+                    <input type="radio" name="deliveryMethod" value="express" class="radio-input">
+                    <div class="radio-card-body">
+                      <div class="radio-card-row">
+                        <span class="radio-card-title">Express Delivery</span>
+                        <span class="radio-card-price">15.00 TND</span>
+                      </div>
+                      <p class="radio-card-text">Next-day priority courier</p>
+                    </div>
+                  </label>
+                </div>
+              </section>
+
+              <!-- Section 4: Payment Method -->
+              <section class="form-section">
+                <div class="form-section-header">
+                  <span class="form-step">4</span>
+                  <h2 class="form-section-title">Payment Method</h2>
+                </div>
+
+                <label class="radio-card radio-card-active">
+                  <input type="radio" name="paymentMethod" value="cod" checked class="radio-input">
+                  <div class="radio-card-body">
+                    <div class="radio-card-row">
+                      <span class="radio-card-title">Cash on Delivery (COD)</span>
+                      <span class="radio-badge">Simulated</span>
+                    </div>
+                    <p class="radio-card-text">
+                      Pay in Tunisian Dinars when your order arrives. This is a simulated payment method for the university frontend prototype—no real transaction occurs.
+                    </p>
+                  </div>
+                </label>
+              </section>
+
+              <!-- Section 5: Terms & Place Order -->
+              <section class="form-section">
+                <label class="terms-row">
+                  <input id="terms-checkbox" type="checkbox" required class="terms-checkbox">
+                  <span>
+                    I agree to the <a href="#top" class="terms-link">Terms and Conditions</a> and confirm this is a prototype order.
+                  </span>
+                </label>
+
+                <button type="submit" class="btn btn-primary place-order-btn">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  <span>Place Order</span>
+                </button>
+              </section>
+
+            </form>
+
+            <!-- RIGHT COLUMN: Order Summary -->
+            <aside aria-label="Order Summary" class="order-summary-col">
+              <div class="order-summary-card">
+                <div class="order-summary-header">
+                  <h2 class="order-summary-title">Order Summary</h2>
+                  <a href="cart.html" class="order-summary-edit">Edit cart</a>
+                </div>
+
+                <div id="checkout-items" class="checkout-items"></div>
+
+                <dl class="summary-breakdown">
+                  <div class="summary-row">
+                    <dt>Subtotal</dt>
+                    <dd id="summary-subtotal">0.00 TND</dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Shipping cost</dt>
+                    <dd id="summary-shipping">0.00 TND</dd>
+                  </div>
+                  <div class="summary-row">
+                    <dt>Discount</dt>
+                    <dd id="summary-discount" class="summary-discount">0.00 TND</dd>
+                  </div>
+                </dl>
+
+                <div class="summary-total-row">
+                  <span class="summary-total-label">Total</span>
+                  <span id="summary-total" class="summary-total-value">0.00 TND</span>
+                </div>
+              </div>
+
+              <div class="trust-info-card">
+                <div class="trust-info-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+                  <div>
+                    <p class="trust-info-title">Nationwide Delivery</p>
+                    <p class="trust-info-text">Ships across all 24 governorates in Tunisia.</p>
+                  </div>
+                </div>
+                <div class="trust-info-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                  <div>
+                    <p class="trust-info-title">Secure Prototype</p>
+                    <p class="trust-info-text">No real payment is processed in this demo.</p>
+                  </div>
+                </div>
+                <div class="trust-info-item">
+                  <span class="material-symbols-outlined" aria-hidden="true">replay</span>
+                  <div>
+                    <p class="trust-info-title">Easy Returns</p>
+                    <p class="trust-info-text">30-day return policy on all items.</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">
+              Modern e-commerce prototype offering curated electronics, fashion, home essentials, and accessories with nationwide delivery in Tunisia.
+            </p>
+            <div class="footer-socials">
+              <a href="#top" aria-label="Facebook" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+              </a>
+              <a href="#top" aria-label="Instagram" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="#top" aria-label="X" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="catalog.html" class="footer-link">Electronics</a></li>
+              <li><a href="catalog.html" class="footer-link">Fashion</a></li>
+              <li><a href="catalog.html" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="catalog.html" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">Contact</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">FAQ</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">About Us</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Terms and Conditions</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 NOVA SHOP. All rights reserved.</p>
+          <p>Prices shown in Tunisian Dinars (TND)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Order placed</span>
+  </div>
+
+  <script src="../js/checkout.js"></script>
+</body>
+</html>

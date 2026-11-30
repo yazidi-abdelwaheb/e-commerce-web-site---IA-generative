@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA SHOP — Explore Our Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- 1. Announcement Bar -->
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Header -->
+    <header class="site-header">
+      <div class="header-inner">
+
+        <!-- Left: Mobile Menu Button + Logo -->
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+
+          <a href="index.html" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <!-- Center: Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="#top" class="nav-link nav-link-active">Shop</a>
+          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="index.html#about-benefits" class="nav-link">About</a>
+        </nav>
+
+        <!-- Right: Search + Account + Cart -->
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="header-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <button id="mobile-search-toggle" type="button" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <button id="cart-open-btn" type="button" aria-label="Open shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge">
+              <span>2</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Expandable Search Bar -->
+      <div id="mobile-search-bar" class="mobile-search-bar hidden">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" placeholder="Search electronics, fashion, home..." class="search-input">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Catalog Content -->
+    <main id="top" class="main-content">
+
+      <!-- Page Header & Breadcrumb -->
+      <section class="catalog-hero">
+        <div class="catalog-hero-inner">
+          <nav aria-label="Breadcrumb" class="breadcrumb">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="material-symbols-outlined breadcrumb-sep" aria-hidden="true">chevron_right</span>
+            <span class="breadcrumb-current" aria-current="page">Shop</span>
+          </nav>
+
+          <h1 class="catalog-title">Explore Our Products</h1>
+          <p class="catalog-subtitle">Find the perfect products for your lifestyle.</p>
+        </div>
+      </section>
+
+      <!-- Catalog Workspace -->
+      <section class="catalog-section">
+        <div class="catalog-container">
+
+          <!-- Toolbar -->
+          <div class="catalog-toolbar">
+            <div class="toolbar-left">
+              <button id="mobile-filter-open-btn" type="button" class="filter-trigger">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                <span>Filters</span>
+              </button>
+
+              <div class="toolbar-search">
+                <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                <input id="toolbar-search-input" type="search" aria-label="Search catalog products" placeholder="Search by name or category..." class="search-input">
+              </div>
+            </div>
+
+            <div class="toolbar-right">
+              <p id="product-count-display" class="product-count">Showing 1–8 of 12 products</p>
+
+              <label class="sort-label">
+                <span class="sort-label-text">Sort by:</span>
+                <select id="sort-select" class="sort-select">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name-asc">Name: A to Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Catalog Layout -->
+          <div class="catalog-layout">
+
+            <!-- Sidebar Filters -->
+            <aside aria-label="Product Filters" class="catalog-sidebar">
+              <div class="sidebar-header">
+                <h2 class="sidebar-title">Filters</h2>
+                <button type="button" class="clear-filters-btn">Clear all</button>
+              </div>
+
+              <div class="filter-group">
+                <h3 class="filter-group-title">Categories</h3>
+                <div class="filter-options" id="desktop-category-filters">
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" value="Electronics" class="cat-checkbox">
+                      <span>Electronics</span>
+                    </span>
+                    <span class="filter-option-count">4</span>
+                  </label>
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" value="Fashion" class="cat-checkbox">
+                      <span>Fashion</span>
+                    </span>
+                    <span class="filter-option-count">3</span>
+                  </label>
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" value="Home &amp; Living" class="cat-checkbox">
+                      <span>Home &amp; Living</span>
+                    </span>
+                    <span class="filter-option-count">2</span>
+                  </label>
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" value="Accessories" class="cat-checkbox">
+                      <span>Accessories</span>
+                    </span>
+                    <span class="filter-option-count">3</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <div class="filter-group-header">
+                  <h3 class="filter-group-title">Price Range</h3>
+                  <span id="desktop-max-price-label" class="filter-price-label">Up to 350 TND</span>
+                </div>
+                <input id="desktop-price-slider" type="range" min="50" max="350" step="10" value="350" aria-label="Maximum price in TND" class="price-slider">
+                <div class="filter-price-range">
+                  <span>50 TND</span>
+                  <span>350 TND</span>
+                </div>
+              </div>
+
+              <div class="filter-group filter-group-last">
+                <h3 class="filter-group-title">Availability</h3>
+                <div class="filter-options">
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" id="desktop-in-stock" class="in-stock-checkbox">
+                      <span>In Stock Only</span>
+                    </span>
+                  </label>
+                  <label class="filter-option">
+                    <span class="filter-option-left">
+                      <input type="checkbox" id="desktop-on-sale" class="on-sale-checkbox">
+                      <span>On Sale / Discounted</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="button" class="clear-filters-btn sidebar-clear-btn">Clear All Filters</button>
+            </aside>
+
+            <!-- Product Grid + Pagination -->
+            <div class="catalog-main">
+
+              <div id="catalog-products-grid" class="products-grid"></div>
+
+              <div id="catalog-empty-state" class="empty-state hidden">
+                <span class="material-symbols-outlined empty-icon" aria-hidden="true">search_off</span>
+                <h3 class="empty-title">No products match your filters</h3>
+                <p class="empty-text">Try adjusting your price range or clearing selected categories.</p>
+                <button type="button" class="clear-filters-btn empty-clear-btn">Clear All Filters</button>
+              </div>
+
+              <nav id="pagination-nav" aria-label="Catalog Pagination" class="pagination">
+                <button id="prev-page-btn" type="button" class="pagination-btn">
+                  <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                  <span>Previous</span>
+                </button>
+
+                <div id="page-numbers" class="page-numbers"></div>
+
+                <button id="next-page-btn" type="button" class="pagination-btn">
+                  <span>Next</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </button>
+              </nav>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">
+              Modern e-commerce prototype offering curated electronics, fashion, home essentials, and accessories with nationwide delivery in Tunisia.
+            </p>
+            <div class="footer-socials">
+              <a href="#top" aria-label="NOVA SHOP on Facebook" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.3l.7-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+              </a>
+              <a href="#top" aria-label="NOVA SHOP on Instagram" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg>
+              </a>
+              <a href="#top" aria-label="NOVA SHOP on X" class="footer-social">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="#top" class="footer-link">Electronics</a></li>
+              <li><a href="#top" class="footer-link">Fashion</a></li>
+              <li><a href="#top" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="#top" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">Contact</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">FAQ</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="index.html#about-benefits" class="footer-link">About Us</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Terms and Conditions</a></li>
+              <li><a href="index.html#about-benefits" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 NOVA SHOP. All rights reserved.</p>
+          <p>Prices shown in Tunisian Dinars (TND)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Filter Drawer -->
+  <div id="mobile-filter-drawer" class="drawer" aria-hidden="true">
+    <div id="mobile-filter-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-left">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Filters</h2>
+        <button id="mobile-filter-close-btn" type="button" aria-label="Close filters" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="filter-group">
+          <h3 class="filter-group-title">Categories</h3>
+          <div class="filter-options">
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" value="Electronics" class="cat-checkbox">
+                <span>Electronics</span>
+              </span>
+              <span class="filter-option-count">4</span>
+            </label>
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" value="Fashion" class="cat-checkbox">
+                <span>Fashion</span>
+              </span>
+              <span class="filter-option-count">3</span>
+            </label>
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" value="Home &amp; Living" class="cat-checkbox">
+                <span>Home &amp; Living</span>
+              </span>
+              <span class="filter-option-count">2</span>
+            </label>
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" value="Accessories" class="cat-checkbox">
+                <span>Accessories</span>
+              </span>
+              <span class="filter-option-count">3</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <h3 class="filter-group-title">Price Range</h3>
+            <span id="mobile-max-price-label" class="filter-price-label">Up to 350 TND</span>
+          </div>
+          <input id="mobile-price-slider" type="range" min="50" max="350" step="10" value="350" aria-label="Maximum price in TND" class="price-slider">
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-group-title">Availability</h3>
+          <div class="filter-options">
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" class="in-stock-checkbox">
+                <span>In Stock Only</span>
+              </span>
+            </label>
+            <label class="filter-option">
+              <span class="filter-option-left">
+                <input type="checkbox" class="on-sale-checkbox">
+                <span>On Sale / Discounted</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="clear-filters-btn drawer-clear-btn">Clear All</button>
+        <button id="mobile-filter-apply-btn" type="button" class="drawer-apply-btn">Show Results</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="drawer" aria-hidden="true">
+    <div id="mobile-nav-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-left drawer-panel-nav">
+      <div class="drawer-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close navigation menu" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="mobile-menu-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="#top" class="mobile-nav-link active">Shop</a>
+        <a href="index.html#categories" class="mobile-nav-link">Categories</a>
+        <a href="index.html#about-benefits" class="mobile-nav-link">About</a>
+      </nav>
+      <div class="drawer-footer drawer-footer-static">
+        Free shipping on orders over 150 TND
+      </div>
+    </aside>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="drawer" aria-hidden="true">
+    <div id="cart-backdrop" class="drawer-backdrop"></div>
+    <aside class="drawer-panel drawer-panel-right">
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <h2 class="drawer-title">Your Cart</h2>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close shopping cart" class="drawer-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="shipping-progress-bar" class="shipping-progress"></div>
+
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal-row">
+          <span class="cart-subtotal-label">Subtotal</span>
+          <span id="cart-subtotal" class="cart-subtotal-value">0.00 TND</span>
+        </div>
+        <button id="checkout-open-btn" type="button" class="btn btn-primary cart-checkout-btn" disabled>
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div id="checkout-backdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Simulated Checkout</h2>
+        <button id="checkout-close-btn" type="button" aria-label="Close checkout" class="modal-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">Full Name</span>
+            <input type="text" required value="Youssef Mansouri" class="form-input">
+          </label>
+          <label class="form-field">
+            <span class="form-label">Phone Number</span>
+            <input type="tel" required value="+216 24 812 390" class="form-input">
+          </label>
+        </div>
+        <label class="form-field">
+          <span class="form-label">Delivery Address (Tunisia)</span>
+          <input type="text" required value="Avenue Habib Bourguiba, Tunis 1001" class="form-input">
+        </label>
+        <div class="checkout-total-row">
+          <span>Order Total (incl. shipping)</span>
+          <span id="checkout-total" class="checkout-total-value">0.00 TND</span>
+        </div>
+        <button type="submit" class="btn checkout-submit">Confirm Order</button>
+      </form>
+
+      <div id="checkout-success" class="checkout-success hidden">
+        <div class="checkout-success-icon">
+          <span class="material-symbols-outlined" aria-hidden="true">check</span>
+        </div>
+        <h3 class="checkout-success-title">Order Confirmed!</h3>
+        <p class="checkout-success-text">
+          Thank you for shopping with NOVA SHOP. Your simulated order <span class="mono">#NS-2026-481</span> has been placed.
+        </p>
+        <button id="checkout-done-btn" type="button" class="btn btn-primary">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Added to cart</span>
+  </div>
+
+  <script src="../js/catalog.js"></script>
+</body>
+</html>
