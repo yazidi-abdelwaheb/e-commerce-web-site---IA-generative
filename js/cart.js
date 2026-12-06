@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
      Sample Items
      ----------------------------------------- */
   const SAMPLE_ITEMS = [
-    { id: 1, name: "Studio Wireless Headphones", category: "Electronics", price: 249.00, qty: 1, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" },
-    { id: 3, name: "Tailored Navy Overshirt", category: "Fashion", price: 135.00, qty: 1, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&q=80" },
-    { id: 8, name: "Riviera Polarized Sunglasses", category: "Accessories", price: 89.00, qty: 1, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200&q=80" }
+    { id: 'catalog:1', name: "Studio Wireless Headphones", category: "Electronics", price: 249.00, qty: 1, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" },
+    { id: 'catalog:3', name: "Tailored Navy Overshirt", category: "Fashion", price: 135.00, qty: 1, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&q=80" },
+    { id: 'catalog:8', name: "Riviera Polarized Sunglasses", category: "Accessories", price: 89.00, qty: 1, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200&q=80" }
   ];
 
-  let cart = SAMPLE_ITEMS.map(item => ({ ...item }));
+  let cart = window.NovaCart.getItems();
   let promoApplied = false;
 
   /* -----------------------------------------
@@ -77,6 +77,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (emptyView) emptyView.classList.remove('hidden');
       if (clearCartBtn) clearCartBtn.classList.add('hidden');
       if (cartSubtitle) cartSubtitle.textContent = '0 items in your cart';
+      if (itemsListEl) itemsListEl.innerHTML = '';
+      if (summarySubtotal) summarySubtotal.textContent = '0.00 TND';
+      if (summaryShipping) summaryShipping.textContent = '0.00 TND';
+      if (summaryDiscount) summaryDiscount.textContent = '0.00 TND';
+      if (summaryTotal) summaryTotal.textContent = '0.00 TND';
+      if (checkoutTotalEl) checkoutTotalEl.textContent = '0.00 TND';
+      if (shippingBannerText) shippingBannerText.textContent = 'Your cart is empty.';
       return;
     }
 
@@ -153,25 +160,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const remBtn = e.target.closest('[data-remove-id]');
 
     if (decBtn) {
-      const id = Number(decBtn.dataset.qtyDec);
+      const id = decBtn.dataset.qtyDec;
       const item = cart.find(c => c.id === id);
       if (item) {
         item.qty -= 1;
         if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-        renderCart();
+        window.NovaCart.setItems(cart);
       }
     } else if (incBtn) {
-      const id = Number(incBtn.dataset.qtyInc);
+      const id = incBtn.dataset.qtyInc;
       const item = cart.find(c => c.id === id);
       if (item) {
         item.qty += 1;
-        renderCart();
+        window.NovaCart.setItems(cart);
       }
     } else if (remBtn) {
-      const id = Number(remBtn.dataset.removeId);
+      const id = remBtn.dataset.removeId;
       cart = cart.filter(c => c.id !== id);
       showToast('Item removed from cart');
-      renderCart();
+      window.NovaCart.setItems(cart);
     }
   });
 
@@ -202,15 +209,13 @@ document.addEventListener('DOMContentLoaded', () => {
      Clear / Restore Cart
      ----------------------------------------- */
   if (clearCartBtn) clearCartBtn.addEventListener('click', () => {
-    cart = [];
     promoApplied = false;
-    renderCart();
+    window.NovaCart.clear();
   });
 
   const restoreBtn = $('#restore-demo-cart-btn');
   if (restoreBtn) restoreBtn.addEventListener('click', () => {
-    cart = SAMPLE_ITEMS.map(item => ({ ...item }));
-    renderCart();
+    window.NovaCart.setItems(SAMPLE_ITEMS);
   });
 
   /* -----------------------------------------
@@ -243,9 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     checkoutForm.classList.add('hidden');
     if (checkoutSuccess) checkoutSuccess.classList.remove('hidden');
-    cart = [];
     promoApplied = false;
-    renderCart();
+    window.NovaCart.clear();
   });
 
   /* -----------------------------------------
@@ -302,6 +306,11 @@ document.addEventListener('DOMContentLoaded', () => {
       closeDrawer(mobileNavDrawer);
       closeCheckout();
     }
+  });
+
+  window.addEventListener('nova-cart:change', () => {
+    cart = window.NovaCart.getItems();
+    renderCart();
   });
 
   /* -----------------------------------------

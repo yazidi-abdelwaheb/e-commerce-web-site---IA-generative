@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop by Category — NOVA SHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/categories.css">
+  <link rel="stylesheet" href="../css/shared-cart.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <span class="material-symbols-outlined announcement-icon" aria-hidden="true">local_shipping</span>
+        <p class="announcement-text">
+          Free shipping on orders over <span class="announcement-highlight">150 TND</span>
+        </p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button id="mobile-menu-open-btn" type="button" aria-label="Open navigation menu" class="mobile-menu-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <a href="../index.html" class="logo-link">
+            <span class="logo-mark">N</span>
+            <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+          </a>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="desktop-nav">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="catalog.html" class="nav-link">Shop</a>
+          <a href="categories.html" class="nav-link nav-link-active" aria-current="page">Categories</a>
+          <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-right">
+          <label class="search-label">
+            <span class="sr-only">Search products</span>
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+              <input id="desktop-search-input" type="search" placeholder="Search products..." class="search-input">
+            </div>
+          </label>
+
+          <button id="mobile-search-toggle" type="button" aria-label="Search products" class="mobile-search-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+
+          <button id="account-btn" type="button" aria-label="Account" class="account-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          </button>
+
+          <a href="cart.html" aria-label="View shopping cart" class="cart-btn">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" role="status" class="cart-badge"><span>3</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div id="mobile-search-bar" class="mobile-search-bar hidden">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" placeholder="Search electronics, fashion, home..." class="search-input">
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main-content">
+      <section class="categories-hero">
+        <div class="categories-hero-inner">
+          <nav aria-label="Breadcrumb" class="categories-breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            <span aria-current="page">Categories</span>
+          </nav>
+          <span class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            Explore NOVA SHOP
+          </span>
+          <h1 class="hero-title">Shop by Category</h1>
+          <p class="hero-description">Browse our collections and find the right products for your everyday life.</p>
+        </div>
+      </section>
+
+      <section id="category-list" class="categories-section">
+        <div class="categories-container">
+          <div class="categories-header">
+            <div>
+              <h2 class="section-title">Our Categories</h2>
+              <p class="section-subtitle">Choose a department to explore its products.</p>
+            </div>
+          </div>
+
+          <div class="categories-grid">
+            <a href="catalog.html?category=Electronics" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&amp;q=80" alt="Headphones representing electronics" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Electronics</h3>
+                <p class="category-count">4 products</p>
+                <span class="category-link">Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=Fashion" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&amp;q=80" alt="Clothing representing fashion" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Fashion</h3>
+                <p class="category-count">3 products</p>
+                <span class="category-link">Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=Home%20%26%20Living" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&amp;q=80" alt="Modern living room representing home and living" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Home &amp; Living</h3>
+                <p class="category-count">2 products</p>
+                <span class="category-link">Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=Accessories" class="category-card">
+              <div class="category-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600&amp;q=80" alt="Accessories collection" class="category-image">
+              </div>
+              <div class="category-body">
+                <h3 class="category-name">Accessories</h3>
+                <p class="category-count">3 products</p>
+                <span class="category-link">Browse <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="footer-logo">
+              <span class="logo-mark">N</span>
+              <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+            </a>
+            <p class="footer-tagline">Curated modern essentials, delivered across Tunisia.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-list">
+              <li><a href="catalog.html?category=Electronics" class="footer-link">Electronics</a></li>
+              <li><a href="catalog.html?category=Fashion" class="footer-link">Fashion</a></li>
+              <li><a href="catalog.html?category=Home%20%26%20Living" class="footer-link">Home &amp; Living</a></li>
+              <li><a href="catalog.html?category=Accessories" class="footer-link">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Customer Support</h3>
+            <ul class="footer-list">
+              <li><a href="contact.html" class="footer-link">Contact</a></li>
+              <li><a href="faq.html" class="footer-link">FAQ</a></li>
+              <li><a href="faq.html" class="footer-link">Shipping &amp; Delivery</a></li>
+              <li><a href="faq.html" class="footer-link">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Company</h3>
+            <ul class="footer-list">
+              <li><a href="about.html" class="footer-link">About Us</a></li>
+              <li><a href="terms&amp;conditions.html" class="footer-link">Terms and Conditions</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2026 NOVA SHOP. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu hidden">
+    <div class="mobile-menu-backdrop"></div>
+    <div class="mobile-menu-panel">
+      <div class="mobile-menu-header">
+        <span class="logo-text">NOVA <span class="logo-accent">SHOP</span></span>
+        <button id="mobile-menu-close-btn" type="button" aria-label="Close menu" class="mobile-menu-close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile Navigation" class="mobile-menu-nav">
+        <a href="../index.html" class="mobile-nav-link">Home</a>
+        <a href="catalog.html" class="mobile-nav-link">Shop</a>
+        <a href="categories.html" class="mobile-nav-link" aria-current="page">Categories</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+      </nav>
+    </div>
+  </div>
+
+  <script src="../js/cart-drawer.js"></script>
+  <script src="../js/categories.js"></script>
+</body>
+</html>

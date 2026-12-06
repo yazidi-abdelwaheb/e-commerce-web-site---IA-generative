@@ -4,14 +4,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* -----------------------------------------
-     Cart Items (mirrors cart page)
-     ----------------------------------------- */
-  const CART_ITEMS = [
-    { id: 1, name: "Studio Wireless Headphones", category: "Electronics", price: 249.00, qty: 1, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" },
-    { id: 3, name: "Tailored Navy Overshirt", category: "Fashion", price: 135.00, qty: 1, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&q=80" },
-    { id: 8, name: "Riviera Polarized Sunglasses", category: "Accessories", price: 89.00, qty: 1, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=200&q=80" }
-  ];
+  const CART_ITEMS = window.NovaCart.getItems();
 
   const PROMO_APPLIED = true; // Assume NOVA10 was applied on cart page
 
@@ -125,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       showToast('Order placed successfully (simulated)');
+      window.NovaCart.clear();
       setTimeout(() => {
         window.location.href = 'index.html';
       }, 1200);

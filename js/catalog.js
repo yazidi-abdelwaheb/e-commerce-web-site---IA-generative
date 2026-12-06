@@ -26,18 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
      State
      ----------------------------------------- */
   const PER_PAGE = 8;
-  let selectedCategories = new Set();
+  const searchParams = new URLSearchParams(window.location.search);
+  const requestedCategory = searchParams.get('category');
+  const requestedSearch = searchParams.get('search') || '';
+  const availableCategories = new Set(PRODUCTS.map(product => product.category));
+  let selectedCategories = new Set(
+    requestedCategory && availableCategories.has(requestedCategory) ? [requestedCategory] : []
+  );
   let maxPrice = 350;
   let inStockOnly = false;
   let onSaleOnly = false;
-  let searchQuery = "";
+  let searchQuery = requestedSearch;
   let sortBy = "featured";
   let currentPage = 1;
   let wishlist = new Set([1, 4]);
-  let cart = [
-    { id: 1, qty: 1 },
-    { id: 8, qty: 1 }
-  ];
 
   /* -----------------------------------------
      Helpers
@@ -46,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   const formatPrice = (n) => `${n.toFixed(0)} TND`;
-  const formatPriceDecimal = (n) => `${n.toFixed(2)} TND`;
 
   /* -----------------------------------------
      DOM References
@@ -59,16 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtn = $('#next-page-btn');
   const paginationNav = $('#pagination-nav');
 
-  const cartBadge = $('#cart-count-badge');
-  const cartDrawer = $('#cart-drawer');
-  const cartItemsContainer = $('#cart-items-container');
-  const cartSubtotalEl = $('#cart-subtotal');
-  const shippingProgressEl = $('#shipping-progress-bar');
-  const checkoutOpenBtn = $('#checkout-open-btn');
-  const checkoutModal = $('#checkout-modal');
-  const checkoutTotalEl = $('#checkout-total');
-  const checkoutForm = $('#checkout-form');
-  const checkoutSuccess = $('#checkout-success');
   const toastEl = $('#toast-notification');
   const toastMsgEl = $('#toast-message');
   let toastTimer = null;
@@ -196,70 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
       pagesHtml += `<button type="button" data-page="${i}" class="page-num-btn ${isCurrent ? 'active' : ''}">${i}</button>`;
     }
     pageNumbersEl.innerHTML = pagesHtml;
-  }
-
-  /* -----------------------------------------
-     Cart UI
-     ----------------------------------------- */
-  function updateCartUI() {
-    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-    const badgeSpan = cartBadge ? cartBadge.querySelector('span') : null;
-    if (badgeSpan) badgeSpan.textContent = totalCount;
-    if (cartBadge) cartBadge.classList.toggle('hidden', totalCount === 0);
-
-    const subtotal = cart.reduce((sum, item) => {
-      const prod = PRODUCTS.find((p) => p.id === item.id);
-      return sum + (prod ? prod.price * item.qty : 0);
-    }, 0);
-
-    if (cartSubtotalEl) cartSubtotalEl.textContent = formatPriceDecimal(subtotal);
-    const shipping = subtotal >= 150 || subtotal === 0 ? 0 : 7;
-    if (checkoutTotalEl) checkoutTotalEl.textContent = formatPriceDecimal(subtotal + shipping);
-    if (checkoutOpenBtn) checkoutOpenBtn.disabled = cart.length === 0;
-
-    if (shippingProgressEl) {
-      if (subtotal >= 150) {
-        shippingProgressEl.innerHTML = `<span class="text-success">You unlocked Free Shipping!</span>`;
-      } else {
-        const remaining = (150 - subtotal).toFixed(0);
-        shippingProgressEl.innerHTML = `Add <span class="text-primary">${remaining} TND</span> more for free shipping.`;
-      }
-    }
-
-    if (!cartItemsContainer) return;
-
-    if (cart.length === 0) {
-      cartItemsContainer.innerHTML = `
-        <div class="cart-empty">
-          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
-          <p class="cart-empty-title">Your cart is empty</p>
-          <p class="cart-empty-text">Add catalog items to test the simulated checkout.</p>
-        </div>
-      `;
-      return;
-    }
-
-    cartItemsContainer.innerHTML = cart.map((item) => {
-      const prod = PRODUCTS.find((p) => p.id === item.id);
-      if (!prod) return '';
-      return `
-        <div class="cart-item">
-          <img src="${prod.image}" alt="${prod.name}" class="cart-item-image">
-          <div class="cart-item-info">
-            <h4 class="cart-item-name">${prod.name}</h4>
-            <p class="cart-item-price">${formatPrice(prod.price)}</p>
-            <div class="cart-item-qty">
-              <button type="button" data-qty-dec="${prod.id}" aria-label="Decrease quantity" class="qty-btn">-</button>
-              <span class="qty-value">${item.qty}</span>
-              <button type="button" data-qty-inc="${prod.id}" aria-label="Increase quantity" class="qty-btn">+</button>
-            </div>
-          </div>
-          <button type="button" data-remove-id="${prod.id}" aria-label="Remove item" class="cart-item-remove">
-            <span class="material-symbols-outlined" aria-hidden="true">delete</span>
-          </button>
-        </div>
-      `;
-    }).join('');
   }
 
   /* -----------------------------------------
@@ -406,41 +333,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const cartBtn = e.target.closest('.add-to-cart-btn');
     if (cartBtn) {
       const id = Number(cartBtn.dataset.addCartId);
-      const existing = cart.find((c) => c.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
-      updateCartUI();
       const prod = PRODUCTS.find((p) => p.id === id);
-      if (prod) showToast(`Added "${prod.name}" to cart`);
-    }
-  });
-
-  /* -----------------------------------------
-     Cart Item Events
-     ----------------------------------------- */
-  if (cartItemsContainer) cartItemsContainer.addEventListener('click', (e) => {
-    const decBtn = e.target.closest('[data-qty-dec]');
-    const incBtn = e.target.closest('[data-qty-inc]');
-    const remBtn = e.target.closest('[data-remove-id]');
-    if (decBtn) {
-      const id = Number(decBtn.dataset.qtyDec);
-      const item = cart.find((c) => c.id === id);
-      if (item) {
-        item.qty -= 1;
-        if (item.qty <= 0) cart = cart.filter((c) => c.id !== id);
-        updateCartUI();
+      if (prod) {
+        window.NovaCart.addItem({
+          id: `catalog:${prod.id}`,
+          name: prod.name,
+          category: prod.category,
+          price: prod.price,
+          image: prod.image
+        });
+        showToast(`Added "${prod.name}" to cart`);
       }
-    } else if (incBtn) {
-      const id = Number(incBtn.dataset.qtyInc);
-      const item = cart.find((c) => c.id === id);
-      if (item) {
-        item.qty += 1;
-        updateCartUI();
-      }
-    } else if (remBtn) {
-      const id = Number(remBtn.dataset.removeId);
-      cart = cart.filter((c) => c.id !== id);
-      updateCartUI();
     }
   });
 
@@ -499,48 +402,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* Cart Drawer */
-  const cartOpenBtn = $('#cart-open-btn');
-  const cartCloseBtn = $('#cart-close-btn');
-  const cartBackdrop = $('#cart-backdrop');
-
-  if (cartOpenBtn) cartOpenBtn.addEventListener('click', () => openDrawer(cartDrawer));
-  if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => closeDrawer(cartDrawer));
-  if (cartBackdrop) cartBackdrop.addEventListener('click', () => closeDrawer(cartDrawer));
-
-  /* Checkout Modal */
-  function openCheckout() {
-    closeDrawer(cartDrawer);
-    if (!checkoutModal) return;
-    if (checkoutForm) checkoutForm.classList.remove('hidden');
-    if (checkoutSuccess) checkoutSuccess.classList.add('hidden');
-    checkoutModal.classList.remove('hidden');
-    checkoutModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeCheckout() {
-    if (!checkoutModal) return;
-    checkoutModal.classList.add('hidden');
-    checkoutModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  if (checkoutOpenBtn) checkoutOpenBtn.addEventListener('click', openCheckout);
-  const checkoutCloseBtn = $('#checkout-close-btn');
-  const checkoutBackdrop = $('#checkout-backdrop');
-  const checkoutDoneBtn = $('#checkout-done-btn');
-  if (checkoutCloseBtn) checkoutCloseBtn.addEventListener('click', closeCheckout);
-  if (checkoutBackdrop) checkoutBackdrop.addEventListener('click', closeCheckout);
-  if (checkoutDoneBtn) checkoutDoneBtn.addEventListener('click', closeCheckout);
-
-  if (checkoutForm) checkoutForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    checkoutForm.classList.add('hidden');
-    if (checkoutSuccess) checkoutSuccess.classList.remove('hidden');
-    cart = [];
-    updateCartUI();
-  });
-
   /* Account */
   const accountBtn = $('#account-btn');
   if (accountBtn) accountBtn.addEventListener('click', () => {
@@ -552,14 +413,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeDrawer(mobileFilterDrawer);
       closeDrawer(mobileNavDrawer);
-      closeDrawer(cartDrawer);
-      closeCheckout();
     }
   });
 
   /* -----------------------------------------
      Init
      ----------------------------------------- */
+  $$('.cat-checkbox').forEach(cb => {
+    cb.checked = selectedCategories.has(cb.value);
+  });
+  ['header-search-input', 'mobile-search-input', 'toolbar-search-input'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.value = searchQuery;
+  });
   renderCatalog();
-  updateCartUI();
 });

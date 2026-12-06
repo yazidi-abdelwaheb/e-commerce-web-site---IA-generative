@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/shared-cart.css">
 </head>
 <body>
   <div class="page-wrapper">
@@ -41,7 +42,7 @@
         <nav aria-label="Primary Navigation" class="desktop-nav">
           <a href="index.html" class="nav-link nav-link-active">Home</a>
           <a href="html/catalog.html" class="nav-link">Shop</a>
-          <a href="index.html#categories" class="nav-link">Categories</a>
+          <a href="html/categories.html" class="nav-link">Categories</a>
           <a href="html/about.html" class="nav-link">About</a>
         </nav>
 
@@ -420,7 +421,7 @@
           <div class="footer-col">
             <h4 class="footer-heading">Shop</h4>
             <a href="html/catalog.html" class="footer-link">All Products</a>
-            <a href="index.html#categories" class="footer-link">Categories</a>
+            <a href="html/categories.html" class="footer-link">Categories</a>
             <a href="html/catalog.html" class="footer-link">New Arrivals</a>
           </div>
           <div class="footer-col">
@@ -457,36 +458,16 @@
       <nav class="mobile-menu-nav">
         <a href="index.html" class="mobile-nav-link">Home</a>
         <a href="html/catalog.html" class="mobile-nav-link">Shop</a>
-        <a href="index.html#categories" class="mobile-nav-link">Categories</a>
+        <a href="html/categories.html" class="mobile-nav-link">Categories</a>
         <a href="html/about.html" class="mobile-nav-link">About</a>
       </nav>
     </div>
   </div>
 
-  <!-- Cart Drawer -->
-  <div id="cart-drawer" class="cart-drawer hidden">
-    <div class="cart-backdrop"></div>
-    <aside class="cart-panel">
-      <div class="cart-header">
-        <h2 class="cart-title">Your Cart</h2>
-        <button id="cart-close-btn" type="button" aria-label="Close cart" class="cart-close">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div id="cart-items" class="cart-items"></div>
-      <div class="cart-footer">
-        <div class="cart-total-row">
-          <span class="cart-total-label">Total</span>
-          <span id="cart-total" class="cart-total-value">0 TND</span>
-        </div>
-        <button class="btn btn-primary cart-checkout">Checkout</button>
-      </div>
-    </aside>
-  </div>
-
   <!-- Toast -->
   <div id="toast" class="toast"></div>
 
+  <script src="./js/cart-drawer.js"></script>
   <script src="./js/home.js"></script>
 </body>
 </html>
