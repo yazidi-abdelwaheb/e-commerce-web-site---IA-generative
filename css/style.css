@@ -485,6 +485,18 @@ textarea {
   color: #172554;
 }
 
+.field-error {
+  color: #BA1A1A;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.form-input[aria-invalid="true"],
+.form-input[aria-invalid="true"]:focus {
+  border-color: #BA1A1A;
+  box-shadow: 0 0 0 2px rgba(186, 26, 26, 0.15);
+}
+
 .site-footer {
   background-color: #172554;
   color: #FFFFFF;

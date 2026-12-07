@@ -78,7 +78,7 @@
           <div id="checkout-workspace" class="checkout-layout">
 
             <!-- LEFT COLUMN: Checkout Form -->
-            <form id="checkout-main-form" class="checkout-form-col">
+            <form id="checkout-main-form" class="checkout-form-col" data-inline-validation novalidate>
 
               <!-- Section 1: Contact -->
               <section class="form-section">
@@ -89,17 +89,20 @@
 
                 <label class="form-field">
                   <span class="form-label">Full name</span>
-                  <input type="text" required placeholder="e.g. Amira Ben Ali" class="form-input">
+                  <input type="text" required minlength="2" data-error-too-short="Enter at least 2 characters." aria-describedby="checkout-name-error" placeholder="e.g. Foulen ben Foulen" class="form-input">
+                  <span id="checkout-name-error" class="field-error hidden"></span>
                 </label>
 
                 <div class="form-grid">
                   <label class="form-field">
                     <span class="form-label">Email address</span>
-                    <input type="email" required placeholder="amira@example.tn" class="form-input">
+                    <input type="email" required data-error-type="Enter a valid email address." aria-describedby="checkout-email-error" placeholder="foulen@example.tn" class="form-input">
+                    <span id="checkout-email-error" class="field-error hidden"></span>
                   </label>
                   <label class="form-field">
                     <span class="form-label">Phone number</span>
-                    <input type="tel" required placeholder="+216 24 000 000" class="form-input">
+                    <input type="tel" required data-validation="phone" data-error-format="Enter a valid phone number with 8 to 15 digits." aria-describedby="checkout-phone-error" placeholder="+216 24 000 000" class="form-input">
+                    <span id="checkout-phone-error" class="field-error hidden"></span>
                   </label>
                 </div>
               </section>
@@ -113,17 +116,20 @@
 
                 <label class="form-field">
                   <span class="form-label">Street address</span>
-                  <input type="text" required placeholder="Avenue Habib Bourguiba, Building 14, Apt 3" class="form-input">
+                  <input type="text" required minlength="5" data-error-too-short="Enter a complete street address." aria-describedby="checkout-address-error" placeholder="Avenue Habib Bourguiba, Building 14, Apt 3" class="form-input">
+                  <span id="checkout-address-error" class="field-error hidden"></span>
                 </label>
 
                 <div class="form-grid">
                   <label class="form-field">
                     <span class="form-label">City</span>
-                    <input type="text" required placeholder="Tunis" class="form-input">
+                    <input type="text" required minlength="2" data-error-too-short="Enter a valid city name." aria-describedby="checkout-city-error" placeholder="Tunis" class="form-input">
+                    <span id="checkout-city-error" class="field-error hidden"></span>
                   </label>
                   <label class="form-field">
                     <span class="form-label">Postal code</span>
-                    <input type="text" required inputmode="numeric" placeholder="1001" class="form-input">
+                    <input type="text" required inputmode="numeric" pattern="[0-9]{4}" data-error-pattern="Enter a 4-digit postal code." aria-describedby="checkout-postal-error" placeholder="1001" class="form-input">
+                    <span id="checkout-postal-error" class="field-error hidden"></span>
                   </label>
                 </div>
 
@@ -189,11 +195,12 @@
               <!-- Section 5: Terms & Place Order -->
               <section class="form-section">
                 <label class="terms-row">
-                  <input id="terms-checkbox" type="checkbox" required class="terms-checkbox">
+                  <input id="terms-checkbox" type="checkbox" required data-terms-error aria-describedby="checkout-terms-error" class="terms-checkbox">
                   <span>
                     I agree to the <a href="#top" class="terms-link">Terms and Conditions</a> and confirm this is a prototype order.
                   </span>
                 </label>
+                <p id="checkout-terms-error" class="field-error hidden" data-terms-error-message role="alert">You must agree to the Terms and Conditions to place your order.</p>
 
                 <button type="submit" class="btn btn-primary place-order-btn">
                   <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>

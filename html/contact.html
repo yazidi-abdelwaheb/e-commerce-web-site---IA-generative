@@ -91,26 +91,30 @@
           <div class="contact-form-card">
             <h2 class="contact-form-title">Send Us a Message</h2>
 
-            <form id="contact-form" class="contact-form">
+            <form id="contact-form" class="contact-form" data-inline-validation novalidate>
               <div class="form-grid">
                 <label class="form-field">
                   <span class="form-label">Full name</span>
-                  <input type="text" required placeholder="Amira Ben Ali" class="form-input">
+                  <input type="text" required minlength="2" data-error-too-short="Enter at least 2 characters." aria-describedby="contact-name-error" placeholder="Foulen ben foulen" class="form-input">
+                  <span id="contact-name-error" class="field-error hidden"></span>
                 </label>
                 <label class="form-field">
                   <span class="form-label">Email</span>
-                  <input type="email" required placeholder="you@example.tn" class="form-input">
+                  <input type="email" required data-error-type="Enter a valid email address." aria-describedby="contact-email-error" placeholder="you@example.tn" class="form-input">
+                  <span id="contact-email-error" class="field-error hidden"></span>
                 </label>
               </div>
 
               <label class="form-field">
                 <span class="form-label">Subject</span>
-                <input type="text" required placeholder="Order inquiry, product question, or feedback" class="form-input">
+                <input type="text" required minlength="3" data-error-too-short="Enter a subject with at least 3 characters." aria-describedby="contact-subject-error" placeholder="Order inquiry, product question, or feedback" class="form-input">
+                <span id="contact-subject-error" class="field-error hidden"></span>
               </label>
 
               <label class="form-field">
                 <span class="form-label">Message</span>
-                <textarea rows="5" required placeholder="Write your message here..." class="form-input"></textarea>
+                <textarea rows="5" required minlength="10" data-error-too-short="Enter a message with at least 10 characters." aria-describedby="contact-message-error" placeholder="Write your message here..." class="form-input"></textarea>
+                <span id="contact-message-error" class="field-error hidden"></span>
               </label>
 
               <button type="submit" class="btn btn-primary contact-submit">
