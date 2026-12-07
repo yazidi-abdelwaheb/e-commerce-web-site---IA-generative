@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Order placed successfully (simulated)');
       window.NovaCart.clear();
       setTimeout(() => {
-        window.location.href = 'index.html';
+        window.location.href = 'confirmed.html';
       }, 1200);
     });
   }

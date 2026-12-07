@@ -239,7 +239,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutBackdrop = $('#checkout-backdrop');
   const checkoutDoneBtn = $('#checkout-done-btn');
 
-  if (proceedBtn) proceedBtn.addEventListener('click', openCheckout);
+  if (proceedBtn) proceedBtn.addEventListener('click', () => {
+    window.location.href = 'checkout.html';
+  });
   if (checkoutCloseBtn) checkoutCloseBtn.addEventListener('click', closeCheckout);
   if (checkoutBackdrop) checkoutBackdrop.addEventListener('click', closeCheckout);
   if (checkoutDoneBtn) checkoutDoneBtn.addEventListener('click', closeCheckout);
