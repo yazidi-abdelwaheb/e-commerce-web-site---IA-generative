@@ -10,23 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* -----------------------------------------
-     Toast
-     ----------------------------------------- */
-  const toastEl = $('#toast-notification');
-  const toastMsgEl = $('#toast-message');
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl || !toastMsgEl) return;
-    toastMsgEl.textContent = msg;
-    toastEl.classList.remove('hidden');
-    requestAnimationFrame(() => toastEl.classList.add('show'));
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('show');
-      setTimeout(() => toastEl.classList.add('hidden'), 250);
-    }, 2400);
-  }
+  const showToast = message => window.NovaToast.show(message);
 
   /* -----------------------------------------
      Account

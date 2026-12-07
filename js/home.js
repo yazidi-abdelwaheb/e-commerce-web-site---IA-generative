@@ -10,15 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  const toastEl = $('#toast');
-  let toastTimer = null;
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-  }
+  const showToast = message => window.NovaToast.show(message);
 
   /* -----------------------------------------
      Search Inputs

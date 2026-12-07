@@ -1034,31 +1034,6 @@
   width: 100%;
 }
 
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background-color: #172554;
-  color: #FFFFFF;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  transition: transform 250ms ease, opacity 250ms ease;
-  z-index: 100;
-  pointer-events: none;
-  max-width: 90vw;
-}
-
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
 /* ---------- Responsive ---------- */
 @media (min-width: 640px) {
   .hero-container,

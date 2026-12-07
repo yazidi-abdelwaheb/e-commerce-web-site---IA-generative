@@ -41,24 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutTotalEl = $('#checkout-total');
   const checkoutForm = $('#checkout-form');
   const checkoutSuccess = $('#checkout-success');
-  const toastEl = $('#toast-notification');
-  const toastMsgEl = $('#toast-message');
-  let toastTimer = null;
-
-  /* -----------------------------------------
-     Toast
-     ----------------------------------------- */
-  function showToast(msg) {
-    if (!toastEl || !toastMsgEl) return;
-    toastMsgEl.textContent = msg;
-    toastEl.classList.remove('hidden');
-    requestAnimationFrame(() => toastEl.classList.add('show'));
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('show');
-      setTimeout(() => toastEl.classList.add('hidden'), 250);
-    }, 2400);
-  }
+  const showToast = message => window.NovaToast.show(message);
 
   /* -----------------------------------------
      Render Cart

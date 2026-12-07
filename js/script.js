@@ -1,3 +1,55 @@
+(() => {
+  let toastTimer;
+  let hideTimer;
+
+  function getToastElement() {
+    let toast = document.getElementById('toast-notification');
+    if (toast) return toast;
+
+    toast = document.createElement('div');
+    toast.id = 'toast-notification';
+    toast.className = 'toast-notification hidden';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.setAttribute('aria-atomic', 'true');
+
+    const icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined toast-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = 'check_circle';
+
+    const message = document.createElement('span');
+    message.className = 'toast-message';
+    toast.append(icon, message);
+    document.body.append(toast);
+    return toast;
+  }
+
+  window.NovaToast = {
+    show(message) {
+      const toast = getToastElement();
+      const messageElement = toast.querySelector('.toast-message');
+      if (!messageElement) {
+        console.error('The shared toast is missing its message element.');
+        return;
+      }
+
+      messageElement.textContent = String(message);
+      clearTimeout(toastTimer);
+      clearTimeout(hideTimer);
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => toast.classList.add('show'));
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        hideTimer = setTimeout(() => toast.classList.add('hidden'), 250);
+      }, 2400);
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', getToastElement);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, context = document) => context.querySelector(selector);
 

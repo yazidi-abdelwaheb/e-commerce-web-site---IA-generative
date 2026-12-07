@@ -13,12 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
      Contact Form
      ----------------------------------------- */
   const contactForm = $('#contact-form');
-  const contactFeedback = $('#contact-feedback');
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (contactFeedback) contactFeedback.classList.remove('hidden');
+      window.NovaToast.show('Thank you! Your message has been received by our support team (prototype simulation).');
       contactForm.reset();
     });
   }
