@@ -21,54 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -----------------------------------------
-     Mobile Menu
-     ----------------------------------------- */
-  const mobileMenu = $('#mobile-menu');
-  const mobileMenuOpenBtn = $('#mobile-menu-open-btn');
-  const mobileMenuCloseBtn = $('#mobile-menu-close-btn');
-  const mobileMenuBackdrop = mobileMenu ? $('.mobile-menu-backdrop', mobileMenu) : null;
-
-  function openMobileMenu() {
-    if (!mobileMenu) return;
-    mobileMenu.classList.remove('hidden');
-    requestAnimationFrame(() => mobileMenu.classList.add('open'));
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeMobileMenu() {
-    if (!mobileMenu) return;
-    mobileMenu.classList.remove('open');
-    setTimeout(() => {
-      mobileMenu.classList.add('hidden');
-      document.body.style.overflow = '';
-    }, 250);
-  }
-
-  if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', openMobileMenu);
-  if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
-  if (mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
-
-  $$('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
-  });
-
-  /* -----------------------------------------
-     Mobile Search Bar
-     ----------------------------------------- */
-  const mobileSearchToggle = $('#mobile-search-toggle');
-  const mobileSearchBar = $('#mobile-search-bar');
-
-  if (mobileSearchToggle && mobileSearchBar) {
-    mobileSearchToggle.addEventListener('click', () => {
-      mobileSearchBar.classList.toggle('hidden');
-      if (!mobileSearchBar.classList.contains('hidden')) {
-        const input = $('#mobile-search-input');
-        if (input) input.focus();
-      }
-    });
-  }
-
-  /* -----------------------------------------
      Search Inputs
      ----------------------------------------- */
   const desktopSearchInput = $('#desktop-search-input');
@@ -148,12 +100,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* -----------------------------------------
-     Escape key closes drawers
-     ----------------------------------------- */
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeMobileMenu();
-    }
-  });
 });

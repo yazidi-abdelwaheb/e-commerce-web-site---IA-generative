@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
      DOM References
      ----------------------------------------- */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   const populatedView = $('#populated-cart-view');
   const emptyView = $('#empty-cart-view');
@@ -255,47 +254,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* -----------------------------------------
-     Mobile Search & Nav
-     ----------------------------------------- */
-  const mobileSearchToggle = $('#mobile-search-toggle');
-  const mobileSearchBar = $('#mobile-search-bar');
-  if (mobileSearchToggle && mobileSearchBar) {
-    mobileSearchToggle.addEventListener('click', () => {
-      mobileSearchBar.classList.toggle('hidden');
-      if (!mobileSearchBar.classList.contains('hidden')) {
-        const input = $('#mobile-search-input');
-        if (input) input.focus();
-      }
-    });
-  }
-
-  const mobileNavDrawer = $('#mobile-nav-drawer');
-  const mobileMenuOpenBtn = $('#mobile-menu-open-btn');
-  const mobileMenuCloseBtn = $('#mobile-menu-close-btn');
-  const mobileNavBackdrop = $('#mobile-nav-backdrop');
-
-  function openDrawer(drawer) {
-    if (!drawer) return;
-    drawer.classList.remove('hidden');
-    requestAnimationFrame(() => drawer.classList.add('open'));
-    drawer.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeDrawer(drawer) {
-    if (!drawer) return;
-    drawer.classList.remove('open');
-    setTimeout(() => {
-      drawer.classList.add('hidden');
-      drawer.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }, 250);
-  }
-
-  if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', () => openDrawer(mobileNavDrawer));
-  if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', () => closeDrawer(mobileNavDrawer));
-  if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', () => closeDrawer(mobileNavDrawer));
-
-  /* -----------------------------------------
      Account & Escape
      ----------------------------------------- */
   const accountBtn = $('#account-btn');
@@ -305,7 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeDrawer(mobileNavDrawer);
       closeCheckout();
     }
   });

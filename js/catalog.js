@@ -379,29 +379,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileFilterBackdrop) mobileFilterBackdrop.addEventListener('click', () => closeDrawer(mobileFilterDrawer));
   if (mobileFilterApplyBtn) mobileFilterApplyBtn.addEventListener('click', () => closeDrawer(mobileFilterDrawer));
 
-  /* Mobile Nav Drawer */
-  const mobileNavDrawer = $('#mobile-nav-drawer');
-  const mobileMenuOpenBtn = $('#mobile-menu-open-btn');
-  const mobileMenuCloseBtn = $('#mobile-menu-close-btn');
-  const mobileNavBackdrop = $('#mobile-nav-backdrop');
-
-  if (mobileMenuOpenBtn) mobileMenuOpenBtn.addEventListener('click', () => openDrawer(mobileNavDrawer));
-  if (mobileMenuCloseBtn) mobileMenuCloseBtn.addEventListener('click', () => closeDrawer(mobileNavDrawer));
-  if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', () => closeDrawer(mobileNavDrawer));
-
-  /* Mobile Search Toggle */
-  const mobileSearchToggle = $('#mobile-search-toggle');
-  const mobileSearchBar = $('#mobile-search-bar');
-  if (mobileSearchToggle && mobileSearchBar) {
-    mobileSearchToggle.addEventListener('click', () => {
-      mobileSearchBar.classList.toggle('hidden');
-      if (!mobileSearchBar.classList.contains('hidden')) {
-        const input = $('#mobile-search-input');
-        if (input) input.focus();
-      }
-    });
-  }
-
   /* Account */
   const accountBtn = $('#account-btn');
   if (accountBtn) accountBtn.addEventListener('click', () => {
@@ -412,7 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawer(mobileFilterDrawer);
-      closeDrawer(mobileNavDrawer);
     }
   });
 
