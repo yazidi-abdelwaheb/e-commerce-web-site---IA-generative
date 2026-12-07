@@ -658,95 +658,6 @@
   color: #4A4D57;
 }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  background-color: #172554;
-  color: #FFFFFF;
-  margin-top: auto;
-}
-
-.footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 48px 16px 24px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  margin-bottom: 32px;
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.footer-logo .logo-text {
-  color: #FFFFFF;
-}
-
-.footer-logo .logo-accent {
-  color: #F59E0B;
-}
-
-.footer-tagline {
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.1px;
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 260px;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.footer-heading {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  line-height: 20px;
-  letter-spacing: 0.1px;
-  font-weight: 600;
-  color: #F59E0B;
-  margin-bottom: 4px;
-}
-
-.footer-link {
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.1px;
-  color: rgba(255, 255, 255, 0.75);
-  transition: color 150ms ease-out;
-}
-
-.footer-link:hover {
-  color: #FFFFFF;
-}
-
-.footer-bottom {
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  text-align: center;
-}
-
-.footer-copy {
-  font-size: 11px;
-  line-height: 14px;
-  letter-spacing: 0.4px;
-  color: rgba(255, 255, 255, 0.6);
-}
-
 /* ---------- Mobile Menu Drawer ---------- */
 .mobile-menu {
   position: fixed;
@@ -1039,8 +950,7 @@
   .hero-container,
   .categories-container,
   .featured-container,
-  .benefits-container,
-  .footer-inner {
+  .benefits-container {
     padding-left: 24px;
     padding-right: 24px;
   }
@@ -1084,13 +994,6 @@
   .benefits-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .footer-grid {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-  }
-  .footer-inner {
-    padding-top: 64px;
-    padding-bottom: 32px;
-  }
 }
 
 @media (min-width: 768px) {
@@ -1109,8 +1012,7 @@
   .hero-container,
   .categories-container,
   .featured-container,
-  .benefits-container,
-  .footer-inner {
+  .benefits-container {
     padding-left: 32px;
     padding-right: 32px;
   }
@@ -1136,8 +1038,5 @@
   .featured-section,
   .benefits-section {
     padding: 80px 0;
-  }
-  .footer-grid {
-    gap: 48px;
   }
 }

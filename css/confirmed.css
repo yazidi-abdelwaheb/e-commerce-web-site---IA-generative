@@ -332,33 +332,6 @@
 }
 .btn-secondary:hover { background-color: #F2F4F7; }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  background-color: #172554;
-  color: #FFFFFF;
-  padding: 24px 0;
-  border-top: 1px solid rgba(213, 216, 224, 0.2);
-  margin-top: auto;
-}
-.footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-.footer-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  line-height: 18px;
-  letter-spacing: 0.1px;
-  color: #DCE1FF;
-  text-align: center;
-}
-.footer-bottom-solo { padding-top: 0; }
-
 /* ---------- Responsive ---------- */
 @media (min-width: 640px) {
   .confirmation-container { padding: 0 24px; }
@@ -369,7 +342,6 @@
   .confirmation-actions { flex-direction: row; justify-content: center; }
   .next-steps { padding: 32px; }
   .confirmation-card { padding: 24px; }
-  .footer-bottom { flex-direction: row; text-align: left; }
 }
 
 @media (min-width: 768px) {
@@ -382,5 +354,4 @@
   .confirmation-container { padding: 0 32px; }
   .confirmation-main { padding: 56px 0; }
   .confirmation-grid { grid-template-columns: 5fr 7fr; gap: 24px; }
-  .footer-inner { padding: 0 32px; }
 }
