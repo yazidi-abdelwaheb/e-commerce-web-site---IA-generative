@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="rating-stars">${renderStars(product.rating)}</div>
                 <span class="rating-count">(${product.reviews})</span>
               </div>
-              <h3 class="product-name">${product.name}</h3>
+              <h3 class="product-name"><a href="product-detail.html">${product.name}</a></h3>
               <div class="product-price-row">
                 <span class="price-current">${formatPrice(product.price)}</span>
                 ${product.prevPrice ? `<span class="price-old">${formatPrice(product.prevPrice)}</span>` : ''}

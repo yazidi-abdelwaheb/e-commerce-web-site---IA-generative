@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="${item.image}" alt="${item.name}" class="cart-item-card-image">
             <div class="cart-item-card-info">
               <span class="cart-item-card-category">${item.category}</span>
-              <h2 class="cart-item-card-name">${item.name}</h2>
+              <h2 class="cart-item-card-name"><a href="product-detail.html">${item.name}</a></h2>
               <p class="cart-item-card-price">Unit price: <strong>${item.price.toFixed(2)} TND</strong></p>
             </div>
             <div class="cart-item-card-controls">
